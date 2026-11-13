@@ -1,0 +1,19 @@
+{
+  "name": "adfocus-shorten-action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub Action: an AdFoc.us short link for each file of a release.",
+  "license": "MIT",
+  "author": "AdFoc.us LLC",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "6.0.3",
+    "vitest": "4.1.11"
+  }
+}

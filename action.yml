@@ -1,0 +1,48 @@
+name: AdFoc.us short links
+description: Make an AdFoc.us short link for each file of a release, and add the links to the release notes if you like.
+author: AdFoc.us LLC
+branding:
+  icon: link
+  color: blue
+inputs:
+  api-key:
+    description: Your AdFoc.us API key (Tools in your dashboard; a key that can create links). Pass it from a secret.
+    required: true
+  files:
+    description: Which release files get a link. Names or patterns such as *.jar, one a line or comma separated; a pattern starting with ! leaves files out. Every file unless set.
+    required: false
+    default: "*"
+  urls:
+    description: Other addresses to make links for, one a line. Works without a release too.
+    required: false
+    default: ""
+  tag:
+    description: The release to read, by its tag, when the workflow did not start from that release.
+    required: false
+    default: ""
+  add-to-release-notes:
+    description: true to add the links to the end of the release notes (a second run replaces them, never adds them twice). Needs permissions contents write.
+    required: false
+    default: "false"
+  release-notes-heading:
+    description: The heading over the links in the release notes.
+    required: false
+    default: Downloads
+  github-token:
+    description: The token that reads the release and writes its notes.
+    required: false
+    default: ${{ github.token }}
+  base-url:
+    description: The AdFoc.us address.
+    required: false
+    default: https://adfoc.us
+outputs:
+  links:
+    description: 'The links as JSON: a list of {"name", "url", "short_url", "existed"}.'
+  short-urls:
+    description: The short addresses, one a line.
+  short-url:
+    description: The first short address (handy when a release has one file).
+runs:
+  using: node24
+  main: dist/main.js

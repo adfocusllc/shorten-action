@@ -1,0 +1,2 @@
+# the built action is committed: GitHub runs dist/main.js as it is
+!dist/
